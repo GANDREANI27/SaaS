@@ -1,0 +1,11 @@
+import { createClient } from "@supabase/supabase-js";
+
+// Admin client — only use on the server (webhooks, trusted actions).
+// Bypasses RLS. Never expose the service role key to the browser.
+export function createAdminClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { persistSession: false } }
+  );
+}
